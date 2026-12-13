@@ -9,7 +9,7 @@ Original file is located at
 Advanced Computer Programming Course Project
 **STUDY PLANNER AND GRADE TRACKER**
 
-> Done by: Lojain Moataz (20242974) - Jana Ahmed (20240000) - Mariam Mahmoud (20240000)
+> Done by: Lojain Moataz (20242974) - Jana Ahmed (20243123) - Mariam Mahmoud (20246715)
 """
 
 import json
