@@ -9,7 +9,7 @@ Original file is located at
 Advanced Computer Programming Course Project
 **STUDY PLANNER AND GRADE TRACKER**
 
-> Done by: Lojain Moataz (20242974) - Jana Ahmed (20240000) - Mariam Mahmoud (20240000)
+> Done by: Lojain Moataz (20242974) - Jana Ahmed (20243123) - Mariam Mahmoud (20246715)
 """
 
 import json
@@ -21,15 +21,9 @@ DATA_FILE = "study_planner_data.json"
 DEFAULT_TARGET = 85.0
 
 
-# ==========================================
 # 1. INPUT VALIDATION & FILE PERSISTENCE
-# ==========================================
 
 def get_number(prompt, cast=float, min_val=None, max_val=None, default=None):
-    """
-    Prompt until a finite number within the optional bounds is entered.
-    `cast` is float or int. Blank input returns `default` if one is given.
-    """
     while True:
         raw = input(prompt).strip()
         if raw == "" and default is not None:
@@ -52,7 +46,6 @@ def get_number(prompt, cast=float, min_val=None, max_val=None, default=None):
 
 
 def save_data(courses, filename=DATA_FILE):
-    """Save courses dictionary to a JSON file with error handling."""
     try:
         with open(filename, "w", encoding="utf-8") as f:
             json.dump(courses, f, indent=2)
@@ -62,13 +55,11 @@ def save_data(courses, filename=DATA_FILE):
 
 
 def is_percentage(value):
-    """Return True if `value` is a real number from 0 to 100."""
     is_number = isinstance(value, (int, float)) and not isinstance(value, bool)
     return is_number and 0 <= value <= 100
 
 
 def is_valid_course(course):
-    """Check that a loaded course has the structure the program expects."""
     if not isinstance(course, dict):
         return False
     if not is_percentage(course.get("target_grade", DEFAULT_TARGET)):
@@ -86,7 +77,6 @@ def is_valid_course(course):
 
 
 def backup_file(filename):
-    """Rename an unusable data file so that saving cannot overwrite it."""
     backup = f"{filename}.bak"
     number = 1
     while os.path.exists(backup):
@@ -100,7 +90,6 @@ def backup_file(filename):
 
 
 def load_data(filename=DATA_FILE):
-    """Load courses from a JSON file, returning an empty dictionary if it cannot be used."""
     if not os.path.exists(filename):
         return {}
     try:
@@ -118,16 +107,10 @@ def load_data(filename=DATA_FILE):
     return {}
 
 
-# ==========================================
+
 # 2. GRADE CALCULATIONS & WHAT-IF SCENARIOS
-# ==========================================
 
 def calculate_course_stats(course):
-    """
-    Calculate completed weight, weighted points earned,
-    current grade percentage (out of completed weight),
-    and total contribution to final grade.
-    """
     assessments = course.get("assessments", [])
     completed_weight = 0.0
     weighted_earned = 0.0
@@ -153,10 +136,6 @@ def calculate_course_stats(course):
 
 
 def score_needed_for_target(course, target_grade):
-    """
-    Compute the average percentage score needed across all remaining weight
-    to achieve `target_grade` (0-100) for the course.
-    """
     stats = calculate_course_stats(course)
     rem_w = stats["remaining_weight"]
     earned = stats["weighted_earned"]
@@ -178,10 +157,6 @@ def score_needed_for_target(course, target_grade):
 
 
 def what_if_scenario(course, hypothetical_scores):
-    """
-    Simulate hypothetical scores (list of floats) on upcoming/remaining items
-    each given an equal share of remaining weight.
-    """
     stats = calculate_course_stats(course)
     rem_w = stats["remaining_weight"]
     earned = stats["weighted_earned"]
@@ -194,16 +169,9 @@ def what_if_scenario(course, hypothetical_scores):
     return earned + hypothetical_earned
 
 
-# ==========================================
 # 3. STUDY SCHEDULE & PROGRESS PLOT
-# ==========================================
 
 def generate_weekly_schedule(courses, total_hours):
-    """
-    Allocate weekly study hours proportionally based on:
-    - Lower current grade (needs more support)
-    - Higher remaining weight (high stakes ahead)
-    """
     days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
     schedule = {day: [] for day in days}
 
@@ -239,7 +207,6 @@ def generate_weekly_schedule(courses, total_hours):
 
 
 def plot_progress_over_time(courses):
-    """Plot cumulative weighted score progression across assessments for each course."""
     has_data = False
     plt.figure(figsize=(8, 4.5))
 
@@ -273,12 +240,10 @@ def plot_progress_over_time(courses):
     plt.show()
 
 
-# ==========================================
+
 # 4. MENU & COMMAND-LINE INTERFACE
-# ==========================================
 
 def select_course(courses, prompt):
-    """List the courses and return the name of the one the user picks."""
     names = list(courses.keys())
     for i, name in enumerate(names, 1):
         print(f"{i}. {name}")
@@ -286,7 +251,6 @@ def select_course(courses, prompt):
 
 
 def add_course(courses):
-    """Add a new course with a target grade to the `courses` dictionary."""
     name = input("Enter course name: ").strip()
     if not name:
         print("Course name cannot be empty.")
@@ -305,7 +269,6 @@ def add_course(courses):
 
 
 def add_assessment(courses):
-    """Add a scored assessment with a weight to an existing course."""
     if not courses:
         print("Add a course first.")
         return
